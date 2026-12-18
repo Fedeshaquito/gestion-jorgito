@@ -2,7 +2,27 @@ import { useEffect, useState } from 'react'
 import { exportarTodo, getConfig, importarTodo, setConfig } from '../lib/db'
 import { Campo, useToast } from '../components/ui'
 import { achicarImagen } from '../lib/imagen'
+import { TEMA_NAVIDAD, navidadActiva, setNavidad } from '../lib/tema'
 import { crearCuenta, ingresar, salir, sincronizar, syncDisponible, useSync } from '../lib/sync'
+
+function TemaNavidad() {
+  const [activa, setActiva] = useState(navidadActiva)
+  if (!TEMA_NAVIDAD) return null
+  function cambiar(e) {
+    setNavidad(e.target.checked)
+    setActiva(e.target.checked)
+  }
+  return (
+    <div className="tarjeta">
+      <h2>🎄 Decoración navideña</h2>
+      <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+        <input type="checkbox" checked={activa} onChange={cambiar} style={{ width: 22, height: 22 }} />
+        <span>Mostrar colores y nieve de Navidad</span>
+      </label>
+      <p className="muted" style={{ marginBottom: 0 }}>Solo cambia cómo se ve. Tus datos no se tocan.</p>
+    </div>
+  )
+}
 
 function Nube() {
   const s = useSync()
@@ -125,6 +145,7 @@ export default function Ajustes() {
   return (
     <>
       <Nube />
+      <TemaNavidad />
       <div className="tarjeta">
         <h2>Datos del negocio (salen en los presupuestos)</h2>
         <Campo label="Nombre del negocio"><input value={cfg.negocioNombre || ''} onChange={set('negocioNombre')} /></Campo>
