@@ -1,0 +1,77 @@
+/* Tema navideño. Todo va dentro de html.navidad: si la clase no está, la app se ve como siempre. */
+
+html.navidad {
+  --bg: #fbf7f0;
+  --card: #ffffff;
+  --borde: #efe3d3;
+  --primario: #b91c1c;
+  --primario-oscuro: #8f1414;
+  --verde: #15803d;
+  --rojo: #b91c1c;
+  --dorado: #d4a017;
+}
+
+/* Cabecera roja con guirnalda de luces */
+html.navidad .cabecera {
+  background: linear-gradient(135deg, #b91c1c, #8f1414);
+  color: #fff;
+  border-bottom: 0;
+  padding-bottom: 16px;
+}
+html.navidad .cabecera::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+  background:
+    radial-gradient(circle, #fde047 2.5px, transparent 3px) 0 2px / 28px 8px repeat-x,
+    radial-gradient(circle, #4ade80 2.5px, transparent 3px) 14px 2px / 28px 8px repeat-x;
+  animation: luces 1.6s steps(2) infinite;
+}
+@keyframes luces { 50% { filter: hue-rotate(160deg) brightness(1.2); } }
+html.navidad .cabecera h1::before { content: '🎄 '; }
+html.navidad .cabecera a { color: #fff; }
+
+/* Menú */
+html.navidad .menu { border-top: 3px solid var(--verde); }
+html.navidad .menu a.activo { color: var(--primario); }
+@media (min-width: 900px) {
+  html.navidad .menu { border-top: 0; border-right: 3px solid var(--verde); background: #fffdf8; }
+  html.navidad .menu a.activo { background: #fde8e8; }
+}
+
+/* Tarjetas con borde superior a rayas tipo bastón de caramelo */
+html.navidad .tarjeta {
+  border-top: 0;
+  background-image: repeating-linear-gradient(45deg, #b91c1c 0 8px, #fff 8px 16px);
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  padding-top: 18px;
+}
+html.navidad .dato { border-bottom: 3px solid var(--verde); }
+html.navidad .dato:nth-child(even) { border-bottom-color: var(--primario); }
+
+/* Barra de total con detalle dorado */
+html.navidad .total-barra { background: #14532d; box-shadow: inset 0 -3px 0 var(--dorado); }
+html.navidad .toast { background: #14532d; }
+
+html.navidad .barras .barra { background: #fca5a5; }
+html.navidad .barras .col.actual .barra { background: var(--verde); }
+html.navidad input:focus,
+html.navidad select:focus,
+html.navidad textarea:focus { outline-color: #fecaca; }
+html.navidad .chip.azul { background: #fef3c7; color: #92400e; }
+
+/* Nieve: no bloquea toques y se apaga si el teléfono pide menos movimiento */
+#nieve { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+#nieve span {
+  position: absolute; top: -20px; color: #cbd5e1;
+  animation: caer linear infinite;
+  text-shadow: 0 0 2px rgba(148, 163, 184, 0.6);
+}
+@keyframes caer {
+  to { transform: translate(30px, 105vh) rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nieve { display: none; }
+  html.navidad .cabecera::after { animation: none; }
+}
+html.navidad .total-barra .boton.verde { background: var(--primario); border-color: var(--primario); }
